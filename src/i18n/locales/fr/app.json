@@ -155,8 +155,8 @@
     "emptyCategoryCta": "Soyez le premier →"
   },
   "meta": {
-    "homeTitle": "KINGOF — Classement Compétitif de Produits",
-    "homeDesc": "Les produits rivalisent pour la couronne.",
+    "homeTitle": "KINGOF — One Crown. One Fight. Every Day.",
+    "homeDesc": "Vote free in today's Crown Battle. No bidding. No pay-to-win. The Crown can never be bought.",
     "categoryTitle": "KINGOF {category} — Meilleurs Produits",
     "categoryDesc": "Découvrez les meilleurs produits {category}.",
     "discoverTitle": "Découvrir — KINGOF",
@@ -182,9 +182,9 @@
     "productDesc": "{name} est classé #{rank} en {category} sur KINGOF.",
     "manageTitle": "Gérer votre produit — KINGOF",
     "manageDesc": "Mettez à jour votre fiche et augmentez votre enchère sur KINGOF.",
-    "websiteDesc": "Plateforme de classement et de découverte de produits. Les produits se disputent la couronne.",
-    "rootTitle": "KINGOF — Les produits se disputent la couronne",
-    "rootDesc": "Découvrez et rivalisez avec des produits sur KINGOF. Explorez les meilleurs produits, les leaders par catégorie, les outils tendance et les startups émergentes.",
+    "websiteDesc": "One crown. One fight. Every day. Free community votes decide who deserves the Crown — never pay-to-win.",
+    "rootTitle": "KINGOF — One Crown. One Fight. Every Day.",
+    "rootDesc": "Vote free in today's Crown Battle. No bidding. No pay-to-win. The Crown can never be bought.",
     "productsTitle": "Tous les Produits — KINGOF",
     "productsDesc": "Parcourez tous les produits sur KINGOF, classés par enchère la plus élevée. Faites défiler pour en charger plus.",
     "newProductsTitle": "Nouveaux Ajouts — KINGOF",
@@ -361,5 +361,26 @@
     "missingSession": "Missing payment session. Check your email for your management link.",
     "errorHint": "If your bid doesn't appear in a few minutes, contact support with your payment receipt.",
     "backToBoard": "Browse the board"
+  },
+  "battle": {
+    "tagline": "ONE CROWN. ONE FIGHT. EVERY DAY.",
+    "freeLine": "100% free. No bidding. No pay-to-win.",
+    "live": "Live",
+    "whoShouldRule": "Who should rule?",
+    "voteKing": "Vote {name}",
+    "voteChallenger": "Vote {name}",
+    "noSignup": "No signup. No payment. One person, one vote.",
+    "yourVoteCounts": "Your vote counts",
+    "validVotes": "{count} valid votes",
+    "dayReign": "{days}-day reign",
+    "defenses": "{count} defenses",
+    "tomorrowTitle": "Who fights tomorrow?",
+    "tomorrowSubtitle": "Today's vote chooses the King. Tomorrow's pick helps choose the challenger.",
+    "choose": "Choose",
+    "supportSoon": "Challenger support opens next — display only for now.",
+    "voteFailed": "Could not record your vote. Try again.",
+    "alreadyVoted": "Your vote is already counted.",
+    "emptyTitle": "The next Crown Battle begins soon.",
+    "emptyBody": "Check back shortly — one fight, every day."
   }
 }

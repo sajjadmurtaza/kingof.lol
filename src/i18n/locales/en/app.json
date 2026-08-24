@@ -276,8 +276,8 @@
     "emptyCategoryCta": "Be the first →"
   },
   "meta": {
-    "homeTitle": "KINGOF — Competitive Product Leaderboard",
-    "homeDesc": "Products compete for the crown. Bid to rank. Discover the best products across categories.",
+    "homeTitle": "KINGOF — One Crown. One Fight. Every Day.",
+    "homeDesc": "Vote free in today's Crown Battle. No bidding. No pay-to-win. The Crown can never be bought.",
     "categoryTitle": "KINGOF {category} — Top Products",
     "categoryDesc": "See the top {category} products ranked by bid. Challenge the king.",
     "discoverTitle": "Discover Products — KINGOF",
@@ -307,9 +307,30 @@
     "productDesc": "{name} is ranked #{rank} in {category} on KINGOF.",
     "manageTitle": "Manage your product — KINGOF",
     "manageDesc": "Update your listing and increase your bid on KINGOF.",
-    "websiteDesc": "Product leaderboard and discovery platform. Products compete for the crown.",
-    "rootTitle": "KINGOF — Products compete for the crown",
-    "rootDesc": "Discover and compete with products on KINGOF. Explore top products, category leaders, trending tools and rising startups."
+    "websiteDesc": "One crown. One fight. Every day. Free community votes decide who deserves the Crown — never pay-to-win.",
+    "rootTitle": "KINGOF — One Crown. One Fight. Every Day.",
+    "rootDesc": "Vote free in today's Crown Battle. No bidding. No pay-to-win. The Crown can never be bought."
+  },
+  "battle": {
+    "tagline": "ONE CROWN. ONE FIGHT. EVERY DAY.",
+    "freeLine": "100% free. No bidding. No pay-to-win.",
+    "live": "Live",
+    "whoShouldRule": "Who should rule?",
+    "voteKing": "Vote {name}",
+    "voteChallenger": "Vote {name}",
+    "noSignup": "No signup. No payment. One person, one vote.",
+    "yourVoteCounts": "Your vote counts",
+    "validVotes": "{count} valid votes",
+    "dayReign": "{days}-day reign",
+    "defenses": "{count} defenses",
+    "tomorrowTitle": "Who fights tomorrow?",
+    "tomorrowSubtitle": "Today's vote chooses the King. Tomorrow's pick helps choose the challenger.",
+    "choose": "Choose",
+    "supportSoon": "Challenger support opens next — display only for now.",
+    "voteFailed": "Could not record your vote. Try again.",
+    "alreadyVoted": "Your vote is already counted.",
+    "emptyTitle": "The next Crown Battle begins soon.",
+    "emptyBody": "Check back shortly — one fight, every day."
   },
   "outbidAlt": {
     "title": "KINGOF vs Outbid: A Different Take on Product Leaderboards",

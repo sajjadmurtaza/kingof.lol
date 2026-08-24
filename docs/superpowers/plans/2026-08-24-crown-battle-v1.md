@@ -152,12 +152,12 @@
 
 - Consumes: live battle query; `castCrownVote` via client fetch to `/api/vote`
 
-- [ ] **Step 1:** Server-render King vs Challenger, countdown, reign/defenses; hide % until voted (cookie/server flag).
-- [ ] **Step 2:** Client vote → confirmation → bars → tomorrow challenger list.
-- [ ] **Step 3:** Mobile-first tap targets; reduced-motion; keyboard buttons; **keep right-click / DevTools / a11y working**.
-- [ ] **Step 4:** Remove bid leaderboard sections; show **100% free / no bidding / no pay-to-win** near hero.
-- [ ] **Step 5:** Vote UI copy: **No signup. No payment. One person, one vote.**
-- [ ] **Step 6:** Manual check + unit tests for presentational helpers; commit: `feat(battle): [KO-1] crown battle homepage`
+- [x] **Step 1:** Server-render King vs Challenger, countdown, reign/defenses; hide % until voted (cookie/server flag).
+- [x] **Step 2:** Client vote → confirmation → bars → tomorrow challenger list.
+- [x] **Step 3:** Mobile-first tap targets; reduced-motion; keyboard buttons; **keep right-click / DevTools / a11y working**.
+- [x] **Step 4:** Remove bid leaderboard sections; show **100% free / no bidding / no pay-to-win** near hero.
+- [x] **Step 5:** Vote UI copy: **No signup. No payment. One person, one vote.**
+- [x] **Step 6:** Manual check + unit tests for presentational helpers; commit: `feat(battle): [KO-1] crown battle homepage`
 
 ---
 

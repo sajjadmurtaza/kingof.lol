@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import * as Sentry from "@sentry/nextjs";
 import { getDb } from "@/db";
+import { appendVotedBattleCookie } from "@/domains/battle/format";
 import { assertVoteOriginAllowed } from "@/domains/battle/origin";
 import { issueVisitorId } from "@/domains/battle/visitor";
 import { castCrownVote } from "@/domains/battle/vote";
@@ -51,6 +52,12 @@ export async function POST(request: Request) {
     const response = NextResponse.json(result, { status });
     if (setCookie) {
       response.headers.append("Set-Cookie", setCookie);
+    }
+    if (result.status === "accepted" || result.status === "duplicate") {
+      response.headers.append(
+        "Set-Cookie",
+        appendVotedBattleCookie(request.headers.get("cookie"), body.battleId.trim()),
+      );
     }
     return response;
   } catch (err) {

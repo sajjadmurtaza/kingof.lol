@@ -1,34 +1,15 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { HomeAboveFold } from "@/components/home-above-fold";
-import { SectionDivider } from "@/components/section-divider";
-import {
-  CategoryKingsSection,
-  MostClickedSection,
-  DiscoverSection,
-  EmptyLeaderboard,
-} from "@/components/home-sections";
+import { BattleArena } from "@/components/battle/battle-arena";
 import { JsonLd } from "@/components/json-ld";
+import { getLiveBattleHomepage } from "@/domains/battle/queries";
+import { hasVisitorVotedCookie, VOTED_COOKIE_NAME } from "@/domains/battle/format";
 import {
   buildPageMetadata,
   websiteJsonLd,
   organizationJsonLd,
 } from "@/domains/marketing/seo-metadata";
-import {
-  getTopProducts,
-  getCategoryKings,
-  getMostClicked,
-  getRandomPicks,
-  getHiddenGems,
-  getTodayClickCount,
-  getProductCount,
-  getCategoryCount,
-  getHappeningNow,
-  getProductsPaginated,
-  getTopProductsByBidPeriod,
-} from "@/domains/leaderboard/queries";
-import { demoHappeningNow, emptyHappeningNow, shouldShowDemoActivity } from "@/lib/demo-data";
-import { NEW_LISTINGS_WITHIN_MINUTES, PRODUCT_PAGE_SIZE } from "@/lib/product-pagination";
 
 export async function generateMetadata({
   params,
@@ -46,135 +27,66 @@ export async function generateMetadata({
   });
 }
 
-export const revalidate = 60;
-
-async function safeQuery<T>(fn: () => Promise<T>, fallback: T): Promise<T> {
-  try {
-    return await fn();
-  } catch {
-    return fallback;
-  }
-}
+export const revalidate = 30;
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const tMeta = await getTranslations({ locale, namespace: "app.meta" });
+  const t = await getTranslations({ locale, namespace: "app.battle" });
 
-  const [
-    top3,
-    categoryKings,
-    mostClicked,
-    hiddenGems,
-    random3,
-    productCount,
-    categoryCount,
-    clicksToday,
-    happeningNow,
-    allProducts,
-    newProducts,
-    weekTop,
-    monthTop,
-  ] = await Promise.all([
-    safeQuery(() => getTopProducts(3), []),
-    safeQuery(() => getCategoryKings(), []),
-    safeQuery(() => getMostClicked(5), []),
-    safeQuery(() => getHiddenGems(1), []),
-    safeQuery(() => getRandomPicks(1), []),
-    safeQuery(() => getProductCount(), 0),
-    safeQuery(() => getCategoryCount(), 0),
-    safeQuery(() => getTodayClickCount(), 0),
-    safeQuery(() => getHappeningNow(5, 5), { trending: [], activity: [] }),
-    safeQuery(() => getProductsPaginated({ sort: "bid", page: 1, pageSize: PRODUCT_PAGE_SIZE }), {
-      products: [],
-      total: 0,
-      page: 1,
-      pageSize: PRODUCT_PAGE_SIZE,
-      hasMore: false,
-    }),
-    safeQuery(
-      () =>
-        getProductsPaginated({
-          sort: "new",
-          page: 1,
-          pageSize: PRODUCT_PAGE_SIZE,
-          newWithinMinutes: NEW_LISTINGS_WITHIN_MINUTES,
-        }),
-      { products: [], total: 0, page: 1, pageSize: PRODUCT_PAGE_SIZE, hasMore: false },
-    ),
-    safeQuery(() => getTopProductsByBidPeriod("week", 3), []),
-    safeQuery(() => getTopProductsByBidPeriod("month", 3), []),
-  ]);
+  let battle = null;
+  try {
+    battle = await getLiveBattleHomepage();
+  } catch {
+    battle = null;
+  }
 
-  const liveFeed =
-    happeningNow.trending.length > 0 || happeningNow.activity.length > 0
-      ? happeningNow
-      : shouldShowDemoActivity()
-        ? demoHappeningNow(5, 5)
-        : emptyHappeningNow();
+  const jar = await cookies();
+  const votedHeader = jar.get(VOTED_COOKIE_NAME)
+    ? `${VOTED_COOKIE_NAME}=${jar.get(VOTED_COOKIE_NAME)!.value}`
+    : null;
+  const initialRevealed = battle ? hasVisitorVotedCookie(votedHeader, battle.battleId) : false;
 
-  const hasAnyData =
-    top3.length > 0 ||
-    categoryKings.length > 0 ||
-    mostClicked.length > 0 ||
-    random3.length > 0 ||
-    hiddenGems.length > 0;
+  // Serialize dates for the client component
+  const battlePayload = battle
+    ? {
+        ...battle,
+        startsAt: battle.startsAt,
+        endsAt: battle.endsAt,
+        reignStartedAt: battle.reignStartedAt,
+      }
+    : null;
 
   return (
     <>
       <JsonLd data={websiteJsonLd(tMeta("websiteDesc"))} />
       <JsonLd data={organizationJsonLd()} />
-
-      <HomeAboveFold
-        locale={locale}
-        productCount={productCount}
-        categoryCount={categoryCount}
-        clicksToday={clicksToday}
-        king={top3[0]}
-        runners={top3.slice(1)}
-        trending={liveFeed.trending}
-        activity={liveFeed.activity}
+      <BattleArena
+        battle={battlePayload}
+        initialRevealed={initialRevealed}
+        labels={{
+          tagline: t("tagline"),
+          freeLine: t("freeLine"),
+          live: t("live"),
+          whoShouldRule: t("whoShouldRule"),
+          voteKing: t("voteKing"),
+          voteChallenger: t("voteChallenger"),
+          noSignup: t("noSignup"),
+          yourVoteCounts: t("yourVoteCounts"),
+          validVotes: t("validVotes"),
+          dayReign: t("dayReign"),
+          defenses: t("defenses"),
+          tomorrowTitle: t("tomorrowTitle"),
+          tomorrowSubtitle: t("tomorrowSubtitle"),
+          choose: t("choose"),
+          supportSoon: t("supportSoon"),
+          voteFailed: t("voteFailed"),
+          alreadyVoted: t("alreadyVoted"),
+          emptyTitle: t("emptyTitle"),
+          emptyBody: t("emptyBody"),
+        }}
       />
-
-      <div className="w-full space-y-8 pb-16 sm:space-y-10">
-        {hasAnyData ? (
-          <>
-            {categoryKings.length > 0 && (
-              <>
-                <SectionDivider />
-                <CategoryKingsSection kings={categoryKings.slice(0, 6)} locale={locale} />
-              </>
-            )}
-            {mostClicked.length > 0 && (
-              <>
-                <SectionDivider />
-                <MostClickedSection products={mostClicked} locale={locale} />
-              </>
-            )}
-            {(random3.length > 0 ||
-              hiddenGems.length > 0 ||
-              allProducts.total > 0 ||
-              newProducts.total > 0 ||
-              weekTop.length > 0 ||
-              monthTop.length > 0) && (
-              <>
-                <SectionDivider />
-                <DiscoverSection
-                  random={random3[0]}
-                  gem={hiddenGems[0]}
-                  locale={locale}
-                  allProducts={allProducts.total > 0 ? allProducts : undefined}
-                  newProducts={newProducts.total > 0 ? newProducts : undefined}
-                  weekTop={weekTop}
-                  monthTop={monthTop}
-                />
-              </>
-            )}
-          </>
-        ) : (
-          <EmptyLeaderboard locale={locale} />
-        )}
-      </div>
     </>
   );
 }

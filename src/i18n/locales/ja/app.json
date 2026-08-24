@@ -155,8 +155,8 @@
     "emptyCategoryCta": "最初の参加者になる →"
   },
   "meta": {
-    "homeTitle": "KINGOF — 競争型プロダクトリーダーボード",
-    "homeDesc": "プロダクトが王冠を争う。",
+    "homeTitle": "KINGOF — One Crown. One Fight. Every Day.",
+    "homeDesc": "Vote free in today's Crown Battle. No bidding. No pay-to-win. The Crown can never be bought.",
     "categoryTitle": "KINGOF {category} — トッププロダクト",
     "categoryDesc": "{category}のトッププロダクトを見る。",
     "discoverTitle": "ディスカバー — KINGOF",
@@ -182,9 +182,9 @@
     "productDesc": "{name}はKINGOFの{category}で#{rank}位です。",
     "manageTitle": "製品を管理 — KINGOF",
     "manageDesc": "KINGOFでリスティングを更新し、入札額を上げましょう。",
-    "websiteDesc": "プロダクトランキング＆発見プラットフォーム。製品が王冠を争う。",
-    "rootTitle": "KINGOF — 製品が王冠を争う",
-    "rootDesc": "KINGOFで製品を発見し、競い合おう。トップ製品、カテゴリキング、トレンドツール、新興スタートアップを探索。",
+    "websiteDesc": "One crown. One fight. Every day. Free community votes decide who deserves the Crown — never pay-to-win.",
+    "rootTitle": "KINGOF — One Crown. One Fight. Every Day.",
+    "rootDesc": "Vote free in today's Crown Battle. No bidding. No pay-to-win. The Crown can never be bought.",
     "productsTitle": "すべてのプロダクト — KINGOF",
     "productsDesc": "KINGOFの全プロダクトを、入札額が高い順に見る。スクロールでさらに読み込めます。",
     "newProductsTitle": "新着リスト — KINGOF",
@@ -361,5 +361,26 @@
     "missingSession": "Missing payment session. Check your email for your management link.",
     "errorHint": "If your bid doesn't appear in a few minutes, contact support with your payment receipt.",
     "backToBoard": "Browse the board"
+  },
+  "battle": {
+    "tagline": "ONE CROWN. ONE FIGHT. EVERY DAY.",
+    "freeLine": "100% free. No bidding. No pay-to-win.",
+    "live": "Live",
+    "whoShouldRule": "Who should rule?",
+    "voteKing": "Vote {name}",
+    "voteChallenger": "Vote {name}",
+    "noSignup": "No signup. No payment. One person, one vote.",
+    "yourVoteCounts": "Your vote counts",
+    "validVotes": "{count} valid votes",
+    "dayReign": "{days}-day reign",
+    "defenses": "{count} defenses",
+    "tomorrowTitle": "Who fights tomorrow?",
+    "tomorrowSubtitle": "Today's vote chooses the King. Tomorrow's pick helps choose the challenger.",
+    "choose": "Choose",
+    "supportSoon": "Challenger support opens next — display only for now.",
+    "voteFailed": "Could not record your vote. Try again.",
+    "alreadyVoted": "Your vote is already counted.",
+    "emptyTitle": "The next Crown Battle begins soon.",
+    "emptyBody": "Check back shortly — one fight, every day."
   }
 }

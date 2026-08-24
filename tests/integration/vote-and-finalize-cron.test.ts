@@ -115,7 +115,8 @@ describe("POST /api/vote", () => {
       typeof res.headers.getSetCookie === "function"
         ? res.headers.getSetCookie()
         : [res.headers.get("set-cookie")].filter((v): v is string => Boolean(v));
-    expect(setCookies).toHaveLength(0);
+    expect(setCookies.every((c) => !c.startsWith(`${VISITOR_COOKIE_NAME}=`))).toBe(true);
+    expect(setCookies.some((c) => c.includes("ko_voted="))).toBe(true);
   });
 
   it("rejects cross-site Origin", async () => {
