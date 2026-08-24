@@ -9,7 +9,7 @@ vi.mock("./index", () => ({
 }));
 
 describe("PRODUCT_CLEAR_TABLES", () => {
-  it("includes every product-related table used by free listing and rankings", () => {
+  it("includes every product-related table used by free listing, rankings, and crown battle", () => {
     expect(PRODUCT_CLEAR_TABLES).toEqual(
       expect.arrayContaining([
         "products",
@@ -20,6 +20,17 @@ describe("PRODUCT_CLEAR_TABLES", () => {
         "hidden_gem_picks",
         "ranking_snapshots",
         "sponsors",
+        "kingdoms",
+        "reigns",
+        "battles",
+        "votes",
+        "challenger_windows",
+        "challenger_candidates",
+        "challenger_supports",
+        "product_verifications",
+        "social_callouts",
+        "competition_events",
+        "admin_audits",
       ]),
     );
   });

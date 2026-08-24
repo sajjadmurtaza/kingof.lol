@@ -269,3 +269,390 @@ export const hiddenGemPicksRelations = relations(hiddenGemPicks, ({ one }) => ({
     references: [products.id],
   }),
 }));
+
+// --- Crown Battle ---
+
+export const battleStatusEnum = pgEnum("battle_status", [
+  "draft",
+  "awaiting_product_verification",
+  "awaiting_callout",
+  "callout_verification_pending",
+  "scheduled",
+  "live",
+  "completed",
+  "cancelled",
+  "disputed",
+  "invalidated",
+]);
+
+export const voteRiskStatusEnum = pgEnum("vote_risk_status", [
+  "valid",
+  "suspicious",
+  "rejected",
+  "invalid",
+]);
+
+export const reignEndingReasonEnum = pgEnum("reign_ending_reason", [
+  "dethroned",
+  "abdicated",
+  "invalidated",
+  "admin",
+]);
+
+export const challengerWindowStatusEnum = pgEnum("challenger_window_status", [
+  "open",
+  "closed",
+  "selecting",
+  "completed",
+]);
+
+export const challengerCandidateStatusEnum = pgEnum("challenger_candidate_status", [
+  "eligible",
+  "selected",
+  "awaiting_verification",
+  "awaiting_callout",
+  "activated",
+  "expired",
+  "skipped",
+]);
+
+export const verificationStatusEnum = pgEnum("verification_status", [
+  "pending",
+  "verified",
+  "rejected",
+  "expired",
+]);
+
+export const calloutVerificationStatusEnum = pgEnum("callout_verification_status", [
+  "pending",
+  "verified",
+  "rejected",
+  "expired",
+  "manual_verified",
+]);
+
+export const kingdoms = pgTable("kingdoms", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  slug: text("slug").notNull().unique(),
+  name: text("name").notNull(),
+  description: text("description"),
+  active: boolean("active").notNull().default(true),
+  currentKingProductId: uuid("current_king_product_id").references(() => products.id),
+  /** JSON: timezone, resultVisibility, daily windows, etc. */
+  configJson: text("config_json").notNull().default("{}"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const reigns = pgTable(
+  "reigns",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    kingdomId: uuid("kingdom_id")
+      .notNull()
+      .references(() => kingdoms.id),
+    productId: uuid("product_id")
+      .notNull()
+      .references(() => products.id),
+    startedAt: timestamp("started_at", { withTimezone: true }).notNull().defaultNow(),
+    endedAt: timestamp("ended_at", { withTimezone: true }),
+    defenses: integer("defenses").notNull().default(0),
+    battlesFought: integer("battles_fought").notNull().default(0),
+    endingReason: reignEndingReasonEnum("ending_reason"),
+    previousReignId: uuid("previous_reign_id"),
+    successorReignId: uuid("successor_reign_id"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("reigns_kingdom_id_started_at_idx").on(table.kingdomId, table.startedAt),
+    index("reigns_product_id_idx").on(table.productId),
+  ],
+);
+
+export const battles = pgTable(
+  "battles",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    kingdomId: uuid("kingdom_id")
+      .notNull()
+      .references(() => kingdoms.id),
+    slug: text("slug").notNull().unique(),
+    kingProductId: uuid("king_product_id")
+      .notNull()
+      .references(() => products.id),
+    challengerProductId: uuid("challenger_product_id")
+      .notNull()
+      .references(() => products.id),
+    reignId: uuid("reign_id").references(() => reigns.id),
+    status: battleStatusEnum("status").notNull().default("draft"),
+    startsAt: timestamp("starts_at", { withTimezone: true }),
+    endsAt: timestamp("ends_at", { withTimezone: true }),
+    finalizedAt: timestamp("finalized_at", { withTimezone: true }),
+    winnerProductId: uuid("winner_product_id").references(() => products.id),
+    loserProductId: uuid("loser_product_id").references(() => products.id),
+    /** Denormalized: only risk_status = valid */
+    validKingVotes: integer("valid_king_votes").notNull().default(0),
+    validChallengerVotes: integer("valid_challenger_votes").notNull().default(0),
+    validVoteCount: integer("valid_vote_count").notNull().default(0),
+    battleType: text("battle_type").notNull().default("crown"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("battles_kingdom_id_status_idx").on(table.kingdomId, table.status),
+    index("battles_status_ends_at_idx").on(table.status, table.endsAt),
+  ],
+);
+
+export const votes = pgTable(
+  "votes",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    battleId: uuid("battle_id")
+      .notNull()
+      .references(() => battles.id),
+    selectedProductId: uuid("selected_product_id")
+      .notNull()
+      .references(() => products.id),
+    anonymousVisitorId: text("anonymous_visitor_id").notNull(),
+    riskStatus: voteRiskStatusEnum("risk_status").notNull().default("valid"),
+    networkHash: text("network_hash"),
+    userAgentHash: text("user_agent_hash"),
+    metadataJson: text("metadata_json"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("votes_battle_visitor_uidx").on(table.battleId, table.anonymousVisitorId),
+    index("votes_battle_id_risk_status_idx").on(table.battleId, table.riskStatus),
+  ],
+);
+
+export const challengerWindows = pgTable(
+  "challenger_windows",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    kingdomId: uuid("kingdom_id")
+      .notNull()
+      .references(() => kingdoms.id),
+    /** Battle this window feeds (tomorrow's fight), nullable until linked */
+    targetBattleId: uuid("target_battle_id").references(() => battles.id),
+    status: challengerWindowStatusEnum("status").notNull().default("open"),
+    opensAt: timestamp("opens_at", { withTimezone: true }).notNull(),
+    closesAt: timestamp("closes_at", { withTimezone: true }).notNull(),
+    selectedProductId: uuid("selected_product_id").references(() => products.id),
+    activationDeadlineAt: timestamp("activation_deadline_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index("challenger_windows_kingdom_id_status_idx").on(table.kingdomId, table.status)],
+);
+
+export const challengerCandidates = pgTable(
+  "challenger_candidates",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    windowId: uuid("window_id")
+      .notNull()
+      .references(() => challengerWindows.id),
+    productId: uuid("product_id")
+      .notNull()
+      .references(() => products.id),
+    status: challengerCandidateStatusEnum("status").notNull().default("eligible"),
+    supportCount: integer("support_count").notNull().default(0),
+    sortOrder: integer("sort_order").notNull().default(0),
+    selectedAt: timestamp("selected_at", { withTimezone: true }),
+    expiredAt: timestamp("expired_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("challenger_candidates_window_product_uidx").on(table.windowId, table.productId),
+    index("challenger_candidates_window_id_support_idx").on(table.windowId, table.supportCount),
+  ],
+);
+
+export const challengerSupports = pgTable(
+  "challenger_supports",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    windowId: uuid("window_id")
+      .notNull()
+      .references(() => challengerWindows.id),
+    productId: uuid("product_id")
+      .notNull()
+      .references(() => products.id),
+    anonymousVisitorId: text("anonymous_visitor_id").notNull(),
+    status: text("status").notNull().default("accepted"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("challenger_supports_window_visitor_uidx").on(
+      table.windowId,
+      table.anonymousVisitorId,
+    ),
+    index("challenger_supports_window_product_idx").on(table.windowId, table.productId),
+  ],
+);
+
+export const productVerifications = pgTable(
+  "product_verifications",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    productId: uuid("product_id")
+      .notNull()
+      .references(() => products.id),
+    method: text("method").notNull(),
+    status: verificationStatusEnum("status").notNull().default("pending"),
+    evidenceJson: text("evidence_json"),
+    verifiedAt: timestamp("verified_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("product_verifications_product_id_status_idx").on(table.productId, table.status),
+  ],
+);
+
+export const socialCallouts = pgTable(
+  "social_callouts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    battleId: uuid("battle_id").references(() => battles.id),
+    productId: uuid("product_id")
+      .notNull()
+      .references(() => products.id),
+    provider: text("provider").notNull().default("x"),
+    /** Opaque verification token embedded in the Callout URL */
+    verificationToken: text("verification_token").notNull().unique(),
+    externalPostId: text("external_post_id"),
+    externalUrl: text("external_url"),
+    verificationStatus: calloutVerificationStatusEnum("verification_status")
+      .notNull()
+      .default("pending"),
+    metricsJson: text("metrics_json"),
+    generatedText: text("generated_text"),
+    verifiedAt: timestamp("verified_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("social_callouts_battle_id_idx").on(table.battleId),
+    index("social_callouts_product_id_idx").on(table.productId),
+  ],
+);
+
+export const competitionEvents = pgTable(
+  "competition_events",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    battleId: uuid("battle_id").references(() => battles.id),
+    kingdomId: uuid("kingdom_id").references(() => kingdoms.id),
+    eventType: text("event_type").notNull(),
+    payloadJson: text("payload_json").notNull().default("{}"),
+    publicVisible: boolean("public_visible").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("competition_events_battle_id_idx").on(table.battleId),
+    index("competition_events_kingdom_id_created_at_idx").on(table.kingdomId, table.createdAt),
+  ],
+);
+
+export const adminAudits = pgTable(
+  "admin_audits",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    actor: text("actor").notNull(),
+    action: text("action").notNull(),
+    entityType: text("entity_type").notNull(),
+    entityId: text("entity_id").notNull(),
+    beforeJson: text("before_json"),
+    afterJson: text("after_json"),
+    reason: text("reason"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index("admin_audits_entity_created_at_idx").on(table.entityType, table.createdAt)],
+);
+
+export const kingdomsRelations = relations(kingdoms, ({ one, many }) => ({
+  currentKing: one(products, {
+    fields: [kingdoms.currentKingProductId],
+    references: [products.id],
+  }),
+  reigns: many(reigns),
+  battles: many(battles),
+}));
+
+export const reignsRelations = relations(reigns, ({ one }) => ({
+  kingdom: one(kingdoms, {
+    fields: [reigns.kingdomId],
+    references: [kingdoms.id],
+  }),
+  product: one(products, {
+    fields: [reigns.productId],
+    references: [products.id],
+  }),
+}));
+
+export const battlesRelations = relations(battles, ({ one, many }) => ({
+  kingdom: one(kingdoms, {
+    fields: [battles.kingdomId],
+    references: [kingdoms.id],
+  }),
+  king: one(products, {
+    fields: [battles.kingProductId],
+    references: [products.id],
+    relationName: "battleKing",
+  }),
+  challenger: one(products, {
+    fields: [battles.challengerProductId],
+    references: [products.id],
+    relationName: "battleChallenger",
+  }),
+  reign: one(reigns, {
+    fields: [battles.reignId],
+    references: [reigns.id],
+  }),
+  votes: many(votes),
+}));
+
+export const votesRelations = relations(votes, ({ one }) => ({
+  battle: one(battles, {
+    fields: [votes.battleId],
+    references: [battles.id],
+  }),
+  selectedProduct: one(products, {
+    fields: [votes.selectedProductId],
+    references: [products.id],
+  }),
+}));
+
+export const challengerWindowsRelations = relations(challengerWindows, ({ one, many }) => ({
+  kingdom: one(kingdoms, {
+    fields: [challengerWindows.kingdomId],
+    references: [kingdoms.id],
+  }),
+  candidates: many(challengerCandidates),
+  supports: many(challengerSupports),
+}));
+
+export const challengerCandidatesRelations = relations(challengerCandidates, ({ one }) => ({
+  window: one(challengerWindows, {
+    fields: [challengerCandidates.windowId],
+    references: [challengerWindows.id],
+  }),
+  product: one(products, {
+    fields: [challengerCandidates.productId],
+    references: [products.id],
+  }),
+}));
+
+export const challengerSupportsRelations = relations(challengerSupports, ({ one }) => ({
+  window: one(challengerWindows, {
+    fields: [challengerSupports.windowId],
+    references: [challengerWindows.id],
+  }),
+  product: one(products, {
+    fields: [challengerSupports.productId],
+    references: [products.id],
+  }),
+}));

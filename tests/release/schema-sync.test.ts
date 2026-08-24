@@ -1,19 +1,41 @@
 import { describe, it, expect } from "vitest";
 import { getTableName } from "drizzle-orm";
 import {
+  adminAudits,
+  battles,
   bids,
+  challengerCandidates,
+  challengerSupports,
+  challengerWindows,
   clicks,
+  competitionEvents,
   freeListingClaims,
   hiddenGemPicks,
+  kingdoms,
+  productVerifications,
   products,
   promoRedemptions,
   randomPicks,
   rankingSnapshots,
+  reigns,
+  socialCallouts,
   sponsors,
+  votes,
 } from "@/db/schema";
 import { PRODUCT_CLEAR_TABLES } from "@/db/clear-tables";
 
 const SCHEMA_PRODUCT_TABLES = [
+  adminAudits,
+  competitionEvents,
+  socialCallouts,
+  productVerifications,
+  challengerSupports,
+  challengerCandidates,
+  challengerWindows,
+  votes,
+  battles,
+  reigns,
+  kingdoms,
   products,
   bids,
   promoRedemptions,
