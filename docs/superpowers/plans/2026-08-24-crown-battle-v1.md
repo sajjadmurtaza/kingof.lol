@@ -12,46 +12,56 @@
 
 ## Global Constraints
 
-- Hard pivot: no bid ranking on primary surfaces; Crown cannot be bought.
-- Golden path: land → tap → vote → result → optional tomorrow pick; no signup.
-- Coverage: new code under `src/domains/**` and `src/lib/**` must meet existing Vitest 100% thresholds for included paths.
+- Hard pivot: no bid ranking on primary surfaces; **Crown cannot be bought**.
+- **100% free** to add, vote, and compete. Never monetize votes, Crown, outcomes, challenger priority, Momentum, defenses, or reign.
+- Golden path: land → tap → vote → result → optional tomorrow pick; no signup; no payment.
+- Messaging on home / vote / challenge / rules: free, no bidding, no pay-to-win.
+- Coverage: new code under `src/domains/**` and `src/lib/**` must meet Vitest 100% thresholds.
 - X API not required for V1; mock + admin verify; `FEATURE_X_CALLOUT_LIVE=0` default.
 - Momentum deferred (`FEATURE_MOMENTUM=0`).
 - Tie → incumbent King keeps Crown.
 - Do not invent Stripe/X credentials; document env vars in `.env.example`.
 - Preserve `/product/[slug]` and locale prefix; add 301s for obsolete routes.
-- Terminology: King, Crown, Kingdom, Challenger, Callout, Battle, Defense, Dethroned, Reign — not Bid/Outbid on UI.
-- **Security:** Never disable right-click/DevTools as security. All authority server-side. Secrets never in client JS.
-- **Submit:** URL-first free add via safe metadata fetch; Added ≠ Eligible for Crown Battle.
-- **SSRF:** Harden preview fetch (DNS pin, per-hop redirects, sanitize, rate limit) before/with submit rebrand.
+- Terminology: King, Crown, Kingdom, Challenger, Callout, Battle, Defense, Dethroned, Reign — not Bid/Outbid.
+- **Security:** Never disable right-click/DevTools/console as security. Assume all client code is public. Secrets never in client JS / misuse of `NEXT_PUBLIC_*`.
+- **Server authoritative:** votes, Crown, finalize, eligibility, verification, fraud, admin — public APIs safe when called directly.
+- **Submit:** URL-first **ADD FOR FREE**; Added ≠ Eligible; progressive verification.
+- **Domain verification ≠ X Callout** — both required for official battles where configured.
+- **SSRF:** DNS pin, per-hop redirects, size/timeout/content-type, sanitize, image URL checks, rate limit.
+- **No MAC addresses.** Do not treat one IP as one person.
+- Precise badges only — never vague “Safe/Trusted company” without a defined process.
+- Spec: `docs/superpowers/specs/2026-08-24-crown-battle-design.md` (incl. Security DoD §15).
 
 ---
 
 ## File map (target)
 
-| Path                                         | Responsibility                                        |
-| -------------------------------------------- | ----------------------------------------------------- |
-| `src/db/schema.ts`                           | Add kingdom/battle/vote/reign/… tables; keep products |
-| `src/domains/battle/config.ts`               | Kingdom timing, result visibility, flags              |
-| `src/domains/battle/visitor.ts`              | Signed `ko_vid` cookie                                |
-| `src/domains/battle/vote.ts`                 | Cast vote, risk, duplicates                           |
-| `src/domains/battle/finalize.ts`             | Idempotent end-of-battle                              |
-| `src/domains/battle/challenger.ts`           | Support + selection + activation timeout              |
-| `src/domains/battle/callout.ts`              | Generate text/token; verify via provider              |
-| `src/domains/battle/social-provider.ts`      | Interface + mock + manual                             |
-| `src/domains/battle/queries.ts`              | Live battle, hall, product stats                      |
-| `src/domains/battle/events.ts`               | Competition events for UI/OG                          |
-| `src/app/api/vote/route.ts`                  | POST vote                                             |
-| `src/app/api/challenger-support/route.ts`    | POST support                                          |
-| `src/app/api/cron/finalize-battles/route.ts` | Cron                                                  |
-| `src/app/[locale]/page.tsx`                  | Battle homepage                                       |
-| `src/components/battle/*`                    | Vote UI, countdown, after-vote, tomorrow              |
-| `src/app/[locale]/battle/[slug]/page.tsx`    | Battle detail + OG                                    |
-| `src/app/[locale]/hall-of-kings/page.tsx`    | Past reigns                                           |
-| `src/app/[locale]/kingdoms/[slug]/page.tsx`  | Kingdom page                                          |
-| `next.config.ts` or `src/proxy.ts`           | Redirects                                             |
-| `vercel.json`                                | Replace bid crons                                     |
-| `src/db/seed-crown.ts`                       | Seed Kingdom + first King + live battle               |
+| Path                                          | Responsibility                                        |
+| --------------------------------------------- | ----------------------------------------------------- |
+| `src/db/schema.ts`                            | Add kingdom/battle/vote/reign/… tables; keep products |
+| `src/domains/battle/config.ts`                | Kingdom timing, result visibility, flags              |
+| `src/domains/battle/visitor.ts`               | Signed `ko_vid` cookie                                |
+| `src/domains/battle/vote.ts`                  | Cast vote, risk, duplicates                           |
+| `src/domains/battle/finalize.ts`              | Idempotent end-of-battle                              |
+| `src/domains/battle/challenger.ts`            | Support + selection + activation timeout              |
+| `src/domains/battle/callout.ts`               | Generate text/token; verify via provider              |
+| `src/domains/battle/social-provider.ts`       | Interface + mock + manual                             |
+| `src/domains/battle/queries.ts`               | Live battle, hall, product stats                      |
+| `src/domains/battle/events.ts`                | Competition events for UI/OG                          |
+| `src/app/api/vote/route.ts`                   | POST vote (server-authoritative)                      |
+| `src/lib/sanitize-metadata.ts`                | Strip untrusted HTML from fetched fields              |
+| `src/domains/products/domain-verification.ts` | DNS / meta / well-known ownership                     |
+| `src/domains/products/safety.ts`              | SafetyProvider mock + pending_review                  |
+| `src/domains/products/reports.ts`             | Report product                                        |
+| `src/app/api/cron/finalize-battles/route.ts`  | Cron                                                  |
+| `src/app/[locale]/page.tsx`                   | Battle homepage                                       |
+| `src/components/battle/*`                     | Vote UI, countdown, after-vote, tomorrow              |
+| `src/app/[locale]/battle/[slug]/page.tsx`     | Battle detail + OG                                    |
+| `src/app/[locale]/hall-of-kings/page.tsx`     | Past reigns                                           |
+| `src/app/[locale]/kingdoms/[slug]/page.tsx`   | Kingdom page                                          |
+| `next.config.ts` or `src/proxy.ts`            | Redirects                                             |
+| `vercel.json`                                 | Replace bid crons                                     |
+| `src/db/seed-crown.ts`                        | Seed Kingdom + first King + live battle               |
 
 ---
 
@@ -144,9 +154,10 @@
 
 - [ ] **Step 1:** Server-render King vs Challenger, countdown, reign/defenses; hide % until voted (cookie/server flag).
 - [ ] **Step 2:** Client vote → confirmation → bars → tomorrow challenger list.
-- [ ] **Step 3:** Mobile-first tap targets; reduced-motion; keyboard buttons.
-- [ ] **Step 4:** Remove bid leaderboard sections from homepage (Category Kings by bid, etc.).
-- [ ] **Step 5:** Manual check + unit tests for presentational helpers; commit: `feat(battle): [KO-1] crown battle homepage`
+- [ ] **Step 3:** Mobile-first tap targets; reduced-motion; keyboard buttons; **keep right-click / DevTools / a11y working**.
+- [ ] **Step 4:** Remove bid leaderboard sections; show **100% free / no bidding / no pay-to-win** near hero.
+- [ ] **Step 5:** Vote UI copy: **No signup. No payment. One person, one vote.**
+- [ ] **Step 6:** Manual check + unit tests for presentational helpers; commit: `feat(battle): [KO-1] crown battle homepage`
 
 ---
 
@@ -169,14 +180,17 @@
 **Files:**
 
 - Create: `src/domains/battle/callout.ts`, `social-provider.ts`, `social-provider.mock.ts`, tests
+- Create: `src/domains/products/domain-verification.ts`, tests (DNS TXT / well-known / meta)
 - Modify: manage UI or thin `/[locale]/challenge/[token]` owner flow
-- Create: `src/app/api/admin/callout/verify/route.ts` (token `ADMIN_API_TOKEN`)
+- Create: `src/app/api/admin/callout/verify/route.ts` (token `ADMIN_API_TOKEN` + audit)
 
-- [ ] **Step 1:** Generate callout copy + unique token URL.
-- [ ] **Step 2:** Mock verify succeeds when token present in “post” payload; admin override with audit log.
-- [ ] **Step 3:** On verify → battle `scheduled`/`live` per config.
-- [ ] **Step 4:** King defense share URL (prefilled text, no API).
-- [ ] **Step 5:** Commit: `feat(battle): [KO-1] callout verification adapter`
+- [ ] **Step 1:** Domain verification tokens (unpredictable, expiring); server checks DNS/meta/file.
+- [ ] **Step 2:** Generate Callout copy + unique token URL (**separate** from domain proof).
+- [ ] **Step 3:** Mock Callout verify; admin override with audit log.
+- [ ] **Step 4:** On both domain + Callout verified (where required) → battle `scheduled`/`live`.
+- [ ] **Step 5:** King defense share URL (prefilled text, no API).
+- [ ] **Step 6:** Badges: Domain ownership verified / Public Callout verified (precise labels only).
+- [ ] **Step 7:** Commit: `feat(battle): [KO-1] domain + callout verification`
 
 ---
 
@@ -237,22 +251,89 @@
 
 ---
 
+### Task 11: SSRF harden + metadata sanitize
+
+**Files:**
+
+- Modify: `src/lib/url.ts`, `src/app/api/products/preview/route.ts`, `src/lib/metadata-parser.ts`
+- Create: `src/lib/sanitize-metadata.ts` (+ tests)
+- Create: fetch helper with manual redirects + DNS checks
+- Tests: SSRF matrix from spec §10 / §36
+
+- [ ] **Step 1:** DNS resolve; reject private/reserved A/AAAA; per-hop redirect validation (max 3).
+- [ ] **Step 2:** Keep timeout/body/content-type; rate-limit preview by IP hash.
+- [ ] **Step 3:** Sanitize title/description/siteName; strip HTML; validate image URLs with same SSRF rules; initials fallback.
+- [ ] **Step 4:** Metadata field priority (og:site_name → …); missing OG does not block.
+- [ ] **Step 5:** Commit: `fix(security): [KO-1] harden metadata fetch against SSRF`
+
+---
+
+### Task 12: Free submit UX + product lifecycle
+
+**Files:**
+
+- Modify: submit flow components + `/api/submit` (remove bid/Stripe path from UX)
+- Schema: competition/lifecycle status; raw vs display metadata columns
+- Duplicate/claim flow on same domain
+
+- [ ] **Step 1:** Paste URL → FETCH → preview → edit → **ADD FOR FREE** → status `added`.
+- [ ] **Step 2:** Progressive copy (website found → verify to compete).
+- [ ] **Step 3:** Duplicate domain → view/claim/verify (no second product).
+- [ ] **Step 4:** Preserve raw fetched metadata; user edits display fields only.
+- [ ] **Step 5:** Commit: `feat(products): [KO-1] free URL-first product add`
+
+---
+
+### Task 13: Reports + safety provider + cache refresh
+
+**Files:**
+
+- `product_reports` table + API + Report CTA on product page
+- `SafetyProvider` interface + mock + admin pending_review
+- Metadata cache refresh endpoint (rate-limited)
+
+- [ ] **Step 1:** Report reasons; no auto-remove; store visitor + outcome fields.
+- [ ] **Step 2:** Mock safety check → pending_review when flagged.
+- [ ] **Step 3:** Owner/admin refresh with rate limit; do not overwrite curated blindly.
+- [ ] **Step 4:** Commit: `feat(moderation): [KO-1] reports and safety provider`
+
+---
+
+### Task 14: Security regression pack
+
+**Files:**
+
+- `tests/security/*.test.ts` (or domains)
+- Optional: script/grep that `NEXT_PUBLIC_` / client bundles lack secret patterns
+
+- [ ] **Step 1:** Tests: cannot set Crown/Momentum/valid vote/finalize/trusted via client-shaped payloads; admin 401 without token; forged Callout rejected.
+- [ ] **Step 2:** Direct `POST /api/vote` without cookie still server-validated.
+- [ ] **Step 3:** Confirm no right-click/DevTools blockers in codebase (grep).
+- [ ] **Step 4:** Commit: `test(security): [KO-1] server-authoritative competition guards`
+
+---
+
 ## Verification (Definition of Done)
 
-Run and report PASS/FAIL against spec §77 visitor/crown/challenger/abuse/social/SEO matrix (V1 subset).
+Run and report PASS/FAIL against visitor/crown/challenger/abuse/social/SEO matrix **and** Security DoD (spec §15).
 
 Must have:
 
 - [ ] `npm run verify` green
-- [ ] Duplicate vote blocked
-- [ ] Finalize idempotent; tie → king
-- [ ] No signup on vote path
-- [ ] Mock callout path works without X credentials
-- [ ] Obsolete routes redirect
-- [ ] Homepage shows battle not bid ladder
+- [ ] Duplicate vote blocked; finalize idempotent; tie → king
+- [ ] No signup / no payment on vote path
+- [ ] Free messaging visible on home + vote
+- [ ] Mock Callout path works without X credentials
+- [ ] Domain verification path works (at least one method)
+- [ ] SSRF cases blocked; metadata XSS sanitized
+- [ ] Duplicate product → claim flow
+- [ ] Report product exists; no auto-remove
+- [ ] Obsolete routes redirect; homepage is battle not bid ladder
+- [ ] No DevTools/right-click “security” code
+- [ ] Secrets not in client bundle smoke check
 
 ---
 
 ## Explicitly out of this plan
 
-Momentum math, live X API, multi-kingdom, CAPTCHA vendor, tournament UI, visual regression CI, load tests.
+Momentum math, live X API, multi-kingdom, CAPTCHA vendor, tournament UI, visual regression CI, load tests, live malware APIs, image CDN proxy, premium monetization tooling.
