@@ -133,9 +133,9 @@
 - Modify: `vercel.json` (add finalize cron; remove or keep old crons disabled)
 - Test: `tests/api/vote.test.ts` (or colocated) using existing API test patterns if any
 
-- [ ] **Step 1:** POST `/api/vote` with CSRF-safe same-origin expectations; set visitor cookie on response.
-- [ ] **Step 2:** Cron authorized via `CRON_SECRET` (copy pattern from existing cron routes).
-- [ ] **Step 3:** Tests + commit: `feat(battle): [KO-1] vote API and finalize cron`
+- [x] **Step 1:** POST `/api/vote` with CSRF-safe same-origin expectations; set visitor cookie on response.
+- [x] **Step 2:** Cron authorized via `CRON_SECRET` (copy pattern from existing cron routes).
+- [x] **Step 3:** Tests + commit: `feat(battle): [KO-1] vote API and finalize cron`
 
 ---
 
