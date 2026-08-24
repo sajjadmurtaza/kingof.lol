@@ -93,7 +93,7 @@
 - [x] **Step 1:** Write failing tests: first vote ok; duplicate visitor rejected; wrong product rejected; not live rejected; bot rejected; concurrent duplicate via unique constraint.
 - [x] **Step 2:** Implement cookie HMAC visitor id + `castCrownVote` with transaction + risk status (`valid` | `suspicious` | `rejected`).
 - [x] **Step 3:** Aggregate only `valid` into battle counters (maintain denormalized counts on `battles` updated in same TX).
-- [ ] **Step 4:** `npm test` — pass; commit: `feat(battle): [KO-1] anonymous crown voting`
+- [x] **Step 4:** `npm test` — pass; commit: `feat(battle): [KO-1] anonymous crown voting`
 
 ---
 
@@ -108,9 +108,9 @@
 
 - Produces: `finalizeBattle(battleId) → { winnerId, outcome: 'defended' | 'dethroned' | 'already_finalized' }`
 
-- [ ] **Step 1:** Failing tests: king wins; challenger wins; exact tie → king; double finalize idempotent; defense increments once; reign archive + new reign on dethrone.
-- [ ] **Step 2:** Implement row lock / status check `live`→`completed`, write `competition_events`.
-- [ ] **Step 3:** Tests pass; commit: `feat(battle): [KO-1] idempotent battle finalization`
+- [x] **Step 1:** Failing tests: king wins; challenger wins; exact tie → king; double finalize idempotent; defense increments once; reign archive + new reign on dethrone.
+- [x] **Step 2:** Implement row lock / status check `live`→`completed`, write `competition_events`.
+- [x] **Step 3:** Tests pass; commit: `feat(battle): [KO-1] idempotent battle finalization`
 
 ---
 
