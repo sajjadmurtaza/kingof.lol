@@ -72,6 +72,8 @@ export function createMockDb() {
       queue.length = 0;
       db.select.mockClear();
       db.insert.mockClear();
+      db.update.mockClear();
+      db.delete.mockClear();
       db.execute.mockClear();
     },
     get execute() {

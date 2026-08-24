@@ -90,9 +90,9 @@
 - Consumes: `hashIp`, `isBot`, `getClientIp` from `@/domains/clicks/tracking`
 - Produces: `issueVisitorId`, `readVisitorId`, `castCrownVote({ battleId, productId, request }) → { status, battleSummary? }`
 
-- [ ] **Step 1:** Write failing tests: first vote ok; duplicate visitor rejected; wrong product rejected; not live rejected; bot rejected; concurrent duplicate via unique constraint.
-- [ ] **Step 2:** Implement cookie HMAC visitor id + `castCrownVote` with transaction + risk status (`valid` | `suspicious` | `rejected`).
-- [ ] **Step 3:** Aggregate only `valid` into battle counters (maintain denormalized counts on `battles` updated in same TX).
+- [x] **Step 1:** Write failing tests: first vote ok; duplicate visitor rejected; wrong product rejected; not live rejected; bot rejected; concurrent duplicate via unique constraint.
+- [x] **Step 2:** Implement cookie HMAC visitor id + `castCrownVote` with transaction + risk status (`valid` | `suspicious` | `rejected`).
+- [x] **Step 3:** Aggregate only `valid` into battle counters (maintain denormalized counts on `battles` updated in same TX).
 - [ ] **Step 4:** `npm test` — pass; commit: `feat(battle): [KO-1] anonymous crown voting`
 
 ---
