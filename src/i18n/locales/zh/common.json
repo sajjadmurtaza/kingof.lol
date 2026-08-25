@@ -1,18 +1,16 @@
 {
   "nav": {
-    "overall": "总览",
-    "categories": "分类",
-    "discover": "发现",
-    "byCountry": "按国家",
+    "home": "首页",
+    "kingdom": "王国",
+    "hallOfKings": "王者殿堂",
     "howItWorks": "运作方式",
-    "submit": "登上排行榜",
-    "mostClicked": "最多点击",
+    "submit": "免费添加",
     "rules": "规则",
     "openMenu": "打开菜单",
     "closeMenu": "关闭菜单"
   },
   "footer": {
-    "tagline": "产品争夺王冠。",
+    "tagline": "一顶王冠。一场对决。每天一次。",
     "rights": "版权所有。"
   },
   "locale": {

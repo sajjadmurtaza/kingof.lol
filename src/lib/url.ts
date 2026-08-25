@@ -132,6 +132,45 @@ export function validateFetchUrl(raw: string): { url: URL; domain: string } | { 
   return { url, domain };
 }
 
+export async function lookupHostnameAddresses(
+  hostname: string,
+  lookupFn?: (hostname: string) => Promise<Array<{ address: string }>>,
+): Promise<string[]> {
+  const lookup =
+    lookupFn ??
+    (async (h: string) => {
+      const dns = await import("node:dns/promises");
+      return dns.lookup(h, { all: true });
+    });
+  const addrs = await lookup(hostname);
+  return addrs.map((a) => a.address);
+}
+
+export async function validateFetchUrlResolved(
+  raw: string,
+  lookup: (hostname: string) => Promise<string[]> = lookupHostnameAddresses,
+): Promise<{ url: URL; domain: string } | { error: string }> {
+  const resolver = lookup;
+  const base = validateFetchUrl(raw);
+  if ("error" in base) return base;
+
+  try {
+    const addresses = await resolver(base.url.hostname);
+    if (addresses.length === 0) {
+      return { error: "This URL cannot be accessed" };
+    }
+    for (const addr of addresses) {
+      if (isPrivateOrBlocked(addr)) {
+        return { error: "This URL cannot be accessed" };
+      }
+    }
+  } catch {
+    return { error: "This URL cannot be accessed" };
+  }
+
+  return base;
+}
+
 export function findExistingByNormalizedUrl(
   normalizedUrl: string,
   products: Array<{

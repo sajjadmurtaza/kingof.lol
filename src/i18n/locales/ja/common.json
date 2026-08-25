@@ -1,18 +1,16 @@
 {
   "nav": {
-    "overall": "総合",
-    "categories": "カテゴリー",
-    "discover": "ディスカバー",
-    "byCountry": "国別",
+    "home": "ホーム",
+    "kingdom": "キングダム",
+    "hallOfKings": "ホール・オブ・キングス",
     "howItWorks": "仕組み",
-    "submit": "ボードに参加",
-    "mostClicked": "最多クリック",
+    "submit": "無料で追加",
     "rules": "ルール",
     "openMenu": "メニューを開く",
     "closeMenu": "メニューを閉じる"
   },
   "footer": {
-    "tagline": "プロダクトが王冠を争う。",
+    "tagline": "ひとつの王冠。ひとつの戦い。毎日。",
     "rights": "全著作権所有。"
   },
   "locale": {

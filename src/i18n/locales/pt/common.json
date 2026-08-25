@@ -1,18 +1,16 @@
 {
   "nav": {
-    "overall": "Geral",
-    "categories": "Categorias",
-    "discover": "Descobrir",
-    "byCountry": "Por País",
+    "home": "Início",
+    "kingdom": "Reino",
+    "hallOfKings": "Salão dos Reis",
     "howItWorks": "Como funciona",
-    "submit": "ENTRE NO RANKING",
-    "mostClicked": "Mais Clicados",
+    "submit": "ADICIONAR GRÁTIS",
     "rules": "Regras",
     "openMenu": "Abrir menu",
     "closeMenu": "Fechar menu"
   },
   "footer": {
-    "tagline": "Produtos competem pela coroa.",
+    "tagline": "Uma coroa. Uma luta. Todo dia.",
     "rights": "Todos os direitos reservados."
   },
   "locale": {

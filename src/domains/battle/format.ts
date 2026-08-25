@@ -2,6 +2,28 @@
  * Pure presentational helpers for Crown Battle UI.
  */
 
+export type BattleShareOutcome = "live" | "defended" | "dethroned";
+
+/** OG / share label from battle status + winner. */
+export function battleShareOutcome(
+  status: string,
+  winnerProductId: string | null,
+  kingProductId: string,
+): BattleShareOutcome {
+  if (status === "completed" && winnerProductId) {
+    return winnerProductId === kingProductId ? "defended" : "dethroned";
+  }
+  if (status === "live" || status === "scheduled") {
+    return "live";
+  }
+  return "live";
+}
+
+/** Vote totals are public after the battle completes (results revealed). */
+export function battleVotesRevealed(status: string): boolean {
+  return status === "completed";
+}
+
 export function formatCountdown(endsAt: Date, now: Date = new Date()): string {
   const ms = Math.max(0, endsAt.getTime() - now.getTime());
   const totalSeconds = Math.floor(ms / 1000);

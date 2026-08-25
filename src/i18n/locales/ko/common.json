@@ -1,18 +1,16 @@
 {
   "nav": {
-    "overall": "종합",
-    "categories": "카테고리",
-    "discover": "디스커버",
-    "byCountry": "국가별",
+    "home": "홈",
+    "kingdom": "킹덤",
+    "hallOfKings": "명예의 전당",
     "howItWorks": "이용 방법",
-    "submit": "보드 참여",
-    "mostClicked": "최다 클릭",
+    "submit": "무료로 추가",
     "rules": "규칙",
     "openMenu": "메뉴 열기",
     "closeMenu": "메뉴 닫기"
   },
   "footer": {
-    "tagline": "제품이 왕관을 놓고 경쟁합니다.",
+    "tagline": "하나의 왕관. 하나의 대결. 매일.",
     "rights": "모든 권리 보유."
   },
   "locale": {

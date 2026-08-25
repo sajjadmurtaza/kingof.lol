@@ -1,18 +1,16 @@
 {
   "nav": {
-    "overall": "عام",
-    "categories": "الفئات",
-    "discover": "اكتشف",
-    "byCountry": "حسب البلد",
+    "home": "الرئيسية",
+    "kingdom": "المملكة",
+    "hallOfKings": "قاعة الملوك",
     "howItWorks": "كيف يعمل",
-    "submit": "انضم للقائمة",
-    "mostClicked": "الأكثر نقراً",
+    "submit": "أضف مجاناً",
     "rules": "القواعد",
     "openMenu": "فتح القائمة",
     "closeMenu": "إغلاق القائمة"
   },
   "footer": {
-    "tagline": "المنتجات تتنافس على التاج.",
+    "tagline": "تاج واحد. قتال واحد. كل يوم.",
     "rights": "جميع الحقوق محفوظة."
   },
   "locale": {

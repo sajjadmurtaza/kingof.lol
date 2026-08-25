@@ -19,17 +19,20 @@ export function Footer({ locale }: { locale: string }) {
             <p className="mt-1 text-sm text-text-muted">{t("footer.tagline")}</p>
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-text-muted">
-            <Link href="/categories" locale={locale} className="hover:text-text">
-              {t("nav.categories")}
+            <Link href="/" locale={locale} className="hover:text-text">
+              {t("nav.home")}
             </Link>
-            <Link href="/discover" locale={locale} className="hover:text-text">
-              {t("nav.discover")}
+            <Link href="/kingdoms/ai-coding" locale={locale} className="hover:text-text">
+              {t("nav.kingdom")}
             </Link>
-            <Link href="/by-country" locale={locale} className="hover:text-text">
-              {t("nav.byCountry")}
+            <Link href="/hall-of-kings" locale={locale} className="hover:text-text">
+              {t("nav.hallOfKings")}
             </Link>
             <Link href="/how-it-works" locale={locale} className="hover:text-text">
               {t("nav.howItWorks")}
+            </Link>
+            <Link href="/submit" locale={locale} className="hover:text-text">
+              {t("nav.submit")}
             </Link>
             <Link href="/rules" locale={locale} className="hover:text-text">
               {t("nav.rules")}

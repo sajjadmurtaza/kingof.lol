@@ -5,7 +5,36 @@ import {
   reignDayCount,
   hasVisitorVotedCookie,
   appendVotedBattleCookie,
+  battleShareOutcome,
+  battleVotesRevealed,
 } from "./format";
+
+describe("battleShareOutcome", () => {
+  it("returns defended when the king wins a completed battle", () => {
+    expect(battleShareOutcome("completed", "king-1", "king-1")).toBe("defended");
+  });
+
+  it("returns dethroned when the challenger wins", () => {
+    expect(battleShareOutcome("completed", "chal-1", "king-1")).toBe("dethroned");
+  });
+
+  it("returns live for live or scheduled battles", () => {
+    expect(battleShareOutcome("live", null, "king-1")).toBe("live");
+    expect(battleShareOutcome("scheduled", null, "king-1")).toBe("live");
+  });
+
+  it("falls back to live for other statuses", () => {
+    expect(battleShareOutcome("draft", null, "king-1")).toBe("live");
+    expect(battleShareOutcome("completed", null, "king-1")).toBe("live");
+  });
+});
+
+describe("battleVotesRevealed", () => {
+  it("reveals votes only when the battle is completed", () => {
+    expect(battleVotesRevealed("completed")).toBe(true);
+    expect(battleVotesRevealed("live")).toBe(false);
+  });
+});
 
 describe("formatCountdown", () => {
   it("formats remaining time as HH:MM:SS", () => {

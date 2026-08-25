@@ -4,6 +4,8 @@ import {
   isPrivateOrBlocked,
   validateFetchUrl,
   findExistingByNormalizedUrl,
+  validateFetchUrlResolved,
+  lookupHostnameAddresses,
 } from "./url";
 
 describe("normalizeUrl", () => {
@@ -187,6 +189,34 @@ describe("validateFetchUrl", () => {
     } finally {
       globalThis.URL = OriginalURL;
     }
+  });
+});
+
+describe("validateFetchUrlResolved", () => {
+  it("rejects when DNS resolves to a private address", async () => {
+    const result = await validateFetchUrlResolved("https://example.com", async () => ["127.0.0.1"]);
+    expect(result).toEqual({ error: "This URL cannot be accessed" });
+  });
+
+  it("accepts public addresses and rejects empty/failed lookups", async () => {
+    const ok = await validateFetchUrlResolved("https://example.com", async () => ["93.184.216.34"]);
+    expect("url" in ok).toBe(true);
+    expect(await validateFetchUrlResolved("https://example.com", async () => [])).toMatchObject({
+      error: "This URL cannot be accessed",
+    });
+    expect(
+      await validateFetchUrlResolved("https://example.com", async () => {
+        throw new Error("ENOTFOUND");
+      }),
+    ).toMatchObject({ error: "This URL cannot be accessed" });
+    expect(await validateFetchUrlResolved("")).toMatchObject({ error: "URL is required" });
+  });
+
+  it("covers lookupHostnameAddresses mapping", async () => {
+    await expect(
+      lookupHostnameAddresses("example.com", async () => [{ address: "1.2.3.4" }]),
+    ).resolves.toEqual(["1.2.3.4"]);
+    await expect(lookupHostnameAddresses("definitely-invalid.invalid")).rejects.toBeTruthy();
   });
 });
 

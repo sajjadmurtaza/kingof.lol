@@ -502,6 +502,9 @@ export const productVerifications = pgTable(
       .references(() => products.id),
     method: text("method").notNull(),
     status: verificationStatusEnum("status").notNull().default("pending"),
+    /** SHA-256 of the plaintext verification token (never store plaintext). */
+    tokenHash: text("token_hash"),
+    expiresAt: timestamp("expires_at", { withTimezone: true }),
     evidenceJson: text("evidence_json"),
     verifiedAt: timestamp("verified_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),

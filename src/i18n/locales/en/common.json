@@ -1,18 +1,16 @@
 {
   "nav": {
-    "overall": "Overall",
-    "categories": "Categories",
-    "discover": "Discover",
-    "byCountry": "By Country",
+    "home": "Home",
+    "kingdom": "Kingdom",
+    "hallOfKings": "Hall of Kings",
     "howItWorks": "How it works",
-    "submit": "GET ON THE BOARD",
-    "mostClicked": "Most Clicked",
+    "submit": "ADD FOR FREE",
     "rules": "Rules",
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
   },
   "footer": {
-    "tagline": "Products compete for the crown.",
+    "tagline": "One crown. One fight. Every day.",
     "rights": "All rights reserved."
   },
   "locale": {

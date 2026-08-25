@@ -1,18 +1,16 @@
 {
   "nav": {
-    "overall": "Général",
-    "categories": "Catégories",
-    "discover": "Découvrir",
-    "byCountry": "Par Pays",
+    "home": "Accueil",
+    "kingdom": "Royaume",
+    "hallOfKings": "Hall des Rois",
     "howItWorks": "Comment ça marche",
-    "submit": "REJOINDRE LE CLASSEMENT",
-    "mostClicked": "Plus Cliqués",
+    "submit": "AJOUTER GRATUITEMENT",
     "rules": "Règles",
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu"
   },
   "footer": {
-    "tagline": "Les produits se battent pour la couronne.",
+    "tagline": "Une couronne. Un combat. Chaque jour.",
     "rights": "Tous droits réservés."
   },
   "locale": {

@@ -27,10 +27,9 @@ function NavBody({ locale, pathname }: { locale: string; pathname: string }) {
   }, [menuOpen]);
 
   const links = [
-    { href: "/", label: t("overall") },
-    { href: "/categories", label: t("categories") },
-    { href: "/discover", label: t("discover") },
-    { href: "/by-country", label: t("byCountry") },
+    { href: "/", label: t("home") },
+    { href: "/kingdoms/ai-coding", label: t("kingdom") },
+    { href: "/hall-of-kings", label: t("hallOfKings") },
     { href: "/how-it-works", label: t("howItWorks") },
   ];
 
@@ -144,6 +143,19 @@ function NavBody({ locale, pathname }: { locale: string; pathname: string }) {
             </Link>
           ))}
 
+          <Link
+            href="/submit"
+            locale={locale}
+            onClick={() => setMenuOpen(false)}
+            className={`rounded-lg px-4 py-3 text-base font-medium transition-colors ${
+              pathname === "/submit"
+                ? "bg-surface text-gold"
+                : "text-text-muted hover:bg-surface hover:text-text"
+            }`}
+          >
+            {t("submit")}
+          </Link>
+
           <div className="my-3 border-t border-border" />
 
           <div className="flex items-center justify-between px-4 py-2">
@@ -153,18 +165,6 @@ function NavBody({ locale, pathname }: { locale: string; pathname: string }) {
 
           <div className="my-3 border-t border-border" />
 
-          <Link
-            href="/most-clicked"
-            locale={locale}
-            onClick={() => setMenuOpen(false)}
-            className={`rounded-lg px-4 py-3 text-base font-medium transition-colors ${
-              pathname === "/most-clicked"
-                ? "bg-surface text-gold"
-                : "text-text-muted hover:bg-surface hover:text-text"
-            }`}
-          >
-            {t("mostClicked")}
-          </Link>
           <Link
             href="/rules"
             locale={locale}

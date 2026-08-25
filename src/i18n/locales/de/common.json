@@ -1,18 +1,16 @@
 {
   "nav": {
-    "overall": "Gesamt",
-    "categories": "Kategorien",
-    "discover": "Entdecken",
-    "byCountry": "Nach Land",
+    "home": "Start",
+    "kingdom": "Königreich",
+    "hallOfKings": "Halle der Könige",
     "howItWorks": "So funktioniert's",
-    "submit": "MITMACHEN",
-    "mostClicked": "Meistgeklickt",
+    "submit": "KOSTENLOS HINZUFÜGEN",
     "rules": "Regeln",
     "openMenu": "Menü öffnen",
     "closeMenu": "Menü schließen"
   },
   "footer": {
-    "tagline": "Produkte konkurrieren um die Krone.",
+    "tagline": "Eine Krone. Ein Kampf. Jeden Tag.",
     "rights": "Alle Rechte vorbehalten."
   },
   "locale": {

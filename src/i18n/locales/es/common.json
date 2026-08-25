@@ -1,18 +1,16 @@
 {
   "nav": {
-    "overall": "General",
-    "categories": "Categorías",
-    "discover": "Descubrir",
-    "byCountry": "Por País",
+    "home": "Inicio",
+    "kingdom": "Reino",
+    "hallOfKings": "Salón de Reyes",
     "howItWorks": "Cómo funciona",
-    "submit": "ENTRAR AL RANKING",
-    "mostClicked": "Más Clicados",
+    "submit": "AÑADIR GRATIS",
     "rules": "Reglas",
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú"
   },
   "footer": {
-    "tagline": "Los productos compiten por la corona.",
+    "tagline": "Una corona. Una pelea. Cada día.",
     "rights": "Todos los derechos reservados."
   },
   "locale": {

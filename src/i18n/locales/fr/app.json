@@ -385,5 +385,47 @@
     "alreadyVoted": "Your vote is already counted.",
     "emptyTitle": "The next Crown Battle begins soon.",
     "emptyBody": "Check back shortly — one fight, every day."
+  },
+  "battlePages": {
+    "vs": "vs",
+    "status": "Status",
+    "kingLabel": "King",
+    "challengerLabel": "Challenger",
+    "votes": "Votes",
+    "backHome": "← Today's Crown Battle",
+    "watchLive": "Watch today's live battle →",
+    "outcome": {
+      "live": "Live",
+      "defended": "Crown defended",
+      "dethroned": "King dethroned"
+    },
+    "battleMetaTitle": "{king} vs {challenger} — Crown Battle",
+    "battleMetaDesc": "Crown Battle: {king} vs {challenger}. {status}. Free community votes — no pay-to-win.",
+    "battleNotFoundTitle": "Battle not found",
+    "battleNotFoundDesc": "This Crown Battle isn't on KINGOF, or the link may be wrong.",
+    "hallTitle": "Hall of Kings",
+    "hallSubtitle": "Past reigns that held the Crown.",
+    "hallEmpty": "No past reigns yet. The first dethroning will open the hall.",
+    "hallMetaTitle": "Hall of Kings — KINGOF",
+    "hallMetaDesc": "Past Crown reigns on KINGOF — who ruled, how long, and how many defenses.",
+    "reignDefenses": "{count} defenses",
+    "reignStarted": "Started {date}",
+    "reignEnded": "Ended {date}",
+    "currentKing": "Current King",
+    "noKing": "No crowned King yet.",
+    "kingdomMetaTitle": "{name} — KINGOF",
+    "kingdomMetaDesc": "{name} on KINGOF — see the current King and today's live Crown Battle.",
+    "kingdomNotFoundTitle": "Kingdom not found",
+    "kingdomNotFoundDesc": "This Kingdom isn't on KINGOF, or the link may be wrong."
+  },
+  "challenge": {
+    "title": "Crown Challenge Callout",
+    "subtitle": "Activate {name}'s title fight with a public Callout.",
+    "postThis": "Post this on X",
+    "domainNote": "Domain ownership verification is separate from this Callout.",
+    "verify": "Verify Callout",
+    "verified": "Public Callout verified",
+    "failed": "Could not verify Callout yet. Try again after posting.",
+    "defenseShare": "King defense share text"
   }
 }

@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, isNull } from "drizzle-orm";
+import { and, asc, desc, eq, isNotNull, isNull } from "drizzle-orm";
 import { tryGetDb } from "@/db";
 import {
   battles,
@@ -211,6 +211,223 @@ export async function getLiveBattleHomepage(
       reignStartedAt,
       challengerWindowId: window?.id ?? null,
       candidates,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export type BattleDetail = {
+  battleId: string;
+  battleSlug: string;
+  status: string;
+  startsAt: Date | null;
+  endsAt: Date | null;
+  finalizedAt: Date | null;
+  validKingVotes: number;
+  validChallengerVotes: number;
+  validVoteCount: number;
+  winnerProductId: string | null;
+  kingdomSlug: string;
+  kingdomName: string;
+  king: BattleProductCard;
+  challenger: BattleProductCard;
+};
+
+/**
+ * Load a Crown Battle by public slug (any status) for detail + OG pages.
+ */
+export async function getBattleBySlug(slug: string): Promise<BattleDetail | null> {
+  const db = tryGetDb();
+  if (!db) return null;
+
+  try {
+    const [row] = await db
+      .select({
+        id: battles.id,
+        slug: battles.slug,
+        status: battles.status,
+        startsAt: battles.startsAt,
+        endsAt: battles.endsAt,
+        finalizedAt: battles.finalizedAt,
+        validKingVotes: battles.validKingVotes,
+        validChallengerVotes: battles.validChallengerVotes,
+        validVoteCount: battles.validVoteCount,
+        winnerProductId: battles.winnerProductId,
+        kingProductId: battles.kingProductId,
+        challengerProductId: battles.challengerProductId,
+        kingdomSlug: kingdoms.slug,
+        kingdomName: kingdoms.name,
+      })
+      .from(battles)
+      .innerJoin(kingdoms, eq(battles.kingdomId, kingdoms.id))
+      .where(eq(battles.slug, slug))
+      .limit(1);
+
+    if (!row) return null;
+
+    const [kingRow] = await db
+      .select({
+        id: products.id,
+        slug: products.slug,
+        name: products.name,
+        tagline: products.tagline,
+        iconUrl: products.iconUrl,
+        ogImageUrl: products.ogImageUrl,
+        normalizedDomain: products.normalizedDomain,
+      })
+      .from(products)
+      .where(eq(products.id, row.kingProductId))
+      .limit(1);
+
+    const [challengerRow] = await db
+      .select({
+        id: products.id,
+        slug: products.slug,
+        name: products.name,
+        tagline: products.tagline,
+        iconUrl: products.iconUrl,
+        ogImageUrl: products.ogImageUrl,
+        normalizedDomain: products.normalizedDomain,
+      })
+      .from(products)
+      .where(eq(products.id, row.challengerProductId))
+      .limit(1);
+
+    if (!kingRow || !challengerRow) return null;
+
+    return {
+      battleId: row.id,
+      battleSlug: row.slug,
+      status: row.status,
+      startsAt: row.startsAt,
+      endsAt: row.endsAt,
+      finalizedAt: row.finalizedAt,
+      validKingVotes: row.validKingVotes,
+      validChallengerVotes: row.validChallengerVotes,
+      validVoteCount: row.validVoteCount,
+      winnerProductId: row.winnerProductId,
+      kingdomSlug: row.kingdomSlug,
+      kingdomName: row.kingdomName,
+      king: mapProduct(kingRow),
+      challenger: mapProduct(challengerRow),
+    };
+  } catch {
+    return null;
+  }
+}
+
+export type PastReign = {
+  reignId: string;
+  productId: string;
+  productSlug: string;
+  productName: string;
+  defenses: number;
+  startedAt: Date;
+  endedAt: Date;
+  kingdomSlug: string;
+  kingdomName: string;
+};
+
+/**
+ * Past Crown reigns (endedAt set) for Hall of Kings, newest first.
+ */
+export async function getPastReigns(limit = 50): Promise<PastReign[]> {
+  const db = tryGetDb();
+  if (!db) return [];
+
+  try {
+    const rows = await db
+      .select({
+        reignId: reigns.id,
+        productId: reigns.productId,
+        productSlug: products.slug,
+        productName: products.name,
+        defenses: reigns.defenses,
+        startedAt: reigns.startedAt,
+        endedAt: reigns.endedAt,
+        kingdomSlug: kingdoms.slug,
+        kingdomName: kingdoms.name,
+      })
+      .from(reigns)
+      .innerJoin(products, eq(reigns.productId, products.id))
+      .innerJoin(kingdoms, eq(reigns.kingdomId, kingdoms.id))
+      .where(isNotNull(reigns.endedAt))
+      .orderBy(desc(reigns.endedAt))
+      .limit(limit);
+
+    return rows
+      .filter((r): r is typeof r & { endedAt: Date } => r.endedAt != null)
+      .map((r) => ({
+        reignId: r.reignId,
+        productId: r.productId,
+        productSlug: r.productSlug,
+        productName: r.productName,
+        defenses: r.defenses,
+        startedAt: r.startedAt,
+        endedAt: r.endedAt,
+        kingdomSlug: r.kingdomSlug,
+        kingdomName: r.kingdomName,
+      }));
+  } catch {
+    return [];
+  }
+}
+
+export type KingdomPageData = {
+  id: string;
+  slug: string;
+  name: string;
+  description: string | null;
+  currentKing: BattleProductCard | null;
+};
+
+/**
+ * Kingdom landing: name + current King (if crowned).
+ */
+export async function getKingdomBySlug(slug: string): Promise<KingdomPageData | null> {
+  const db = tryGetDb();
+  if (!db) return null;
+
+  try {
+    const [kingdom] = await db
+      .select({
+        id: kingdoms.id,
+        slug: kingdoms.slug,
+        name: kingdoms.name,
+        description: kingdoms.description,
+        currentKingProductId: kingdoms.currentKingProductId,
+      })
+      .from(kingdoms)
+      .where(and(eq(kingdoms.slug, slug), eq(kingdoms.active, true)))
+      .limit(1);
+
+    if (!kingdom) return null;
+
+    let currentKing: BattleProductCard | null = null;
+    if (kingdom.currentKingProductId) {
+      const [kingRow] = await db
+        .select({
+          id: products.id,
+          slug: products.slug,
+          name: products.name,
+          tagline: products.tagline,
+          iconUrl: products.iconUrl,
+          ogImageUrl: products.ogImageUrl,
+          normalizedDomain: products.normalizedDomain,
+        })
+        .from(products)
+        .where(eq(products.id, kingdom.currentKingProductId))
+        .limit(1);
+      if (kingRow) currentKing = mapProduct(kingRow);
+    }
+
+    return {
+      id: kingdom.id,
+      slug: kingdom.slug,
+      name: kingdom.name,
+      description: kingdom.description,
+      currentKing,
     };
   } catch {
     return null;

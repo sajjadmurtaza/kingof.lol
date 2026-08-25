@@ -1,6 +1,6 @@
 # KINGOF 👑
 
-**Competitive product leaderboard** — products pay to climb the ranks, get discovered, and compete for the crown in every category.
+**Crown Battle** — one Kingdom, one daily fight. Free community votes decide the King. The Crown can never be bought.
 
 - **Production:** [kingof.lol](https://kingof.lol)
 - **Local dev:** [http://localhost:3000/en](http://localhost:3000/en)
@@ -42,15 +42,14 @@ This document is written for **everyone on the team** — product, design, ops, 
 
 ## What is KINGOF?
 
-KINGOF is a public leaderboard where **software products compete for visibility**.
+KINGOF is a **daily Crown Battle** where products compete for the Crown in one Kingdom (AI Coding).
 
-- Each product belongs to a **category** (AI, Fintech, Developer Tools, etc.).
-- Products are ranked by **total bid** — the cumulative amount paid to hold a position.
-- Anyone can **list for free** or **bid from $5** to climb the board.
-- Visitors can **discover** products (random picks, hidden gems, most clicked) and **click through** to product sites.
-- Every listed product gets a **permanent page** with rank, category position, and activity.
+- Visitors **vote for free** — no signup, no payment, no pay-to-win.
+- The **King** defends the Crown each day; a community-picked **Challenger** fights tomorrow.
+- Anyone can **add a product for free** via `/submit` (URL-first). Added ≠ eligible for official battles until verification.
+- Legacy bid/discovery routes (`/discover`, `/categories`, etc.) **301** to Crown surfaces.
 
-**Business model:** one-time bid payments via Stripe. Higher total bid = higher rank. Bids are **non-refundable** (see [Rules](https://kingof.lol/en/rules)).
+**Competition price:** 100% free. Stripe bid ranking is retired from primary UX (see Crown Battle design spec).
 
 ---
 
@@ -58,25 +57,23 @@ KINGOF is a public leaderboard where **software products compete for visibility*
 
 ### For visitors
 
-1. Land on the homepage → see the **#1 King**, runners-up (#2 / #3), category kings, and live activity.
-2. Browse **categories**, **discover**, **most clicked**, or **by country**.
-3. Click a product → tracked click → redirect to the product website.
+1. Land on the homepage → see today’s **King vs Challenger** Crown Battle.
+2. Tap to **vote** (one person ≈ one vote). Optionally pick tomorrow’s challenger.
+3. Explore **Kingdom**, **Hall of Kings**, product pages, or share the fight.
 
 ### For product owners
 
-1. Paste a URL on the homepage or `/submit`.
-2. We **fetch metadata** (name, tagline, logo, suggested category).
-3. Owner confirms details, chooses **free listing** or a **bid amount** (min $5).
-4. If paying: **Stripe Checkout** → webhook confirms payment → rank updates.
-5. Owner receives a **private management link** by email (sent on submit; requires verified Resend domain).
-
-**Free vs paid:** Free listings (`$0` bid) appear on the board immediately but rank below any paid bid. Only the **highest total bid** can be King overall or in a category.
+1. Paste a URL on `/submit` (or the homepage add flow).
+2. We **fetch metadata** (name, tagline, logo).
+3. Owner confirms and **adds for free** — no bid required to compete.
+4. Owner receives a **private management link** by email when Resend is configured.
+5. Domain + Callout verification unlock official challenge eligibility (see design spec).
 
 ### For the team
 
-- Rankings, activity feed, and discovery sections are **database-driven**.
-- Payments are confirmed by **Stripe webhooks** (not by the browser alone).
-- Scheduled jobs refresh random picks, hidden gems, and ranking snapshots.
+- Live battle, votes, and finalize are **server-authoritative** (domain under `src/domains/battle/`).
+- Cron finalizes battles; visitor identity uses a signed cookie (no login).
+- Obsolete bid/discovery URLs redirect permanently in `next.config.ts`.
 
 ---
 

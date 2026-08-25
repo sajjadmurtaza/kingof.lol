@@ -94,7 +94,7 @@ export type JsonLdBreadcrumb = {
 };
 
 export function websiteJsonLd(
-  description = "Product leaderboard and discovery platform. Products compete for the crown.",
+  description = "One crown. One fight. Every day. Free community votes decide who deserves the Crown — never pay-to-win.",
 ): JsonLdWebSite {
   return {
     "@context": "https://schema.org",
