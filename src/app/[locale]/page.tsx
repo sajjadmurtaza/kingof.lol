@@ -33,7 +33,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const { locale } = await params;
   setRequestLocale(locale);
   const tMeta = await getTranslations({ locale, namespace: "app.meta" });
-  const t = await getTranslations({ locale, namespace: "app.battle" });
 
   let battle = null;
   try {
@@ -48,7 +47,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     : null;
   const initialRevealed = battle ? hasVisitorVotedCookie(votedHeader, battle.battleId) : false;
 
-  // Serialize dates for the client component
   const battlePayload = battle
     ? {
         ...battle,
@@ -62,31 +60,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <>
       <JsonLd data={websiteJsonLd(tMeta("websiteDesc"))} />
       <JsonLd data={organizationJsonLd()} />
-      <BattleArena
-        battle={battlePayload}
-        initialRevealed={initialRevealed}
-        labels={{
-          tagline: t("tagline"),
-          freeLine: t("freeLine"),
-          live: t("live"),
-          whoShouldRule: t("whoShouldRule"),
-          voteKing: t("voteKing"),
-          voteChallenger: t("voteChallenger"),
-          noSignup: t("noSignup"),
-          yourVoteCounts: t("yourVoteCounts"),
-          validVotes: t("validVotes"),
-          dayReign: t("dayReign"),
-          defenses: t("defenses"),
-          tomorrowTitle: t("tomorrowTitle"),
-          tomorrowSubtitle: t("tomorrowSubtitle"),
-          choose: t("choose"),
-          supportSoon: t("supportSoon"),
-          voteFailed: t("voteFailed"),
-          alreadyVoted: t("alreadyVoted"),
-          emptyTitle: t("emptyTitle"),
-          emptyBody: t("emptyBody"),
-        }}
-      />
+      <BattleArena battle={battlePayload} initialRevealed={initialRevealed} />
     </>
   );
 }
