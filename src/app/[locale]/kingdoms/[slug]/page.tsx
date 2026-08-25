@@ -13,10 +13,22 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const t = await getTranslations({ locale, namespace: "app.meta" });
+  const t = await getTranslations({ locale, namespace: "app.battlePages" });
+
+  let name = slug;
+  const db = tryGetDb();
+  if (db) {
+    const [kingdom] = await db
+      .select({ name: kingdoms.name })
+      .from(kingdoms)
+      .where(eq(kingdoms.slug, slug))
+      .limit(1);
+    if (kingdom) name = kingdom.name;
+  }
+
   return buildPageMetadata({
-    title: t("kingdomMetaTitle", { name: slug }),
-    description: t("kingdomMetaDesc", { name: slug }),
+    title: t("kingdomMetaTitle", { name }),
+    description: t("kingdomMetaDesc", { name }),
     path: `/${locale}/kingdoms/${slug}`,
     hreflangPath: `/kingdoms/${slug}`,
   });
