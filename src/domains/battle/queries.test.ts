@@ -98,6 +98,7 @@ describe("getLiveBattleHomepage", () => {
       challenger: { slug: "windsurf" },
       defenses: 12,
       validVoteCount: 18,
+      challengerWindowId: "w1",
       candidates: [{ slug: "cline", supportCount: 3 }],
     });
   });
@@ -148,6 +149,7 @@ describe("getLiveBattleHomepage", () => {
     expect(result).toMatchObject({
       battleId: "b1",
       defenses: 0,
+      challengerWindowId: null,
       candidates: [],
     });
     expect(result?.reignStartedAt).toBeInstanceOf(Date);

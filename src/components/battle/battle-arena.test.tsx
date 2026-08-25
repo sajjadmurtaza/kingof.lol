@@ -34,6 +34,7 @@ const battle: LiveBattleHomepage = {
   },
   defenses: 2,
   reignStartedAt: new Date("2026-08-20T00:00:00Z"),
+  challengerWindowId: null,
   candidates: [],
 };
 

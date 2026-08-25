@@ -166,13 +166,16 @@ function BattleArenaLive({
         🛡️ {t("defenses", { count: battle.defenses })}
       </p>
 
-      {revealed && (
+      {revealed && battle.challengerWindowId && (
         <TomorrowChallengers
+          windowId={battle.challengerWindowId}
           candidates={battle.candidates}
           title={t("tomorrowTitle")}
           subtitle={t("tomorrowSubtitle")}
           chooseLabel={t("choose")}
-          comingSoonLabel={t("supportSoon")}
+          supportFailedLabel={t("supportFailed")}
+          alreadySupportedLabel={t("alreadySupported")}
+          supportedLabel={t("supported")}
         />
       )}
     </section>

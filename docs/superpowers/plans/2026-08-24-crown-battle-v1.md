@@ -169,9 +169,9 @@
 - Create: `src/app/api/challenger-support/route.ts`
 - Wire: `tomorrow-challengers.tsx`
 
-- [ ] **Step 1:** Tests: one support per visitor per window; cannot support King; close window; select top; activation timeout → next candidate.
-- [ ] **Step 2:** Implement + API.
-- [ ] **Step 3:** Commit: `feat(battle): [KO-1] tomorrow challenger selection`
+- [x] **Step 1:** Tests: one support per visitor per window; cannot support King; close window; select top; activation timeout → next candidate.
+- [x] **Step 2:** Implement + API.
+- [x] **Step 3:** Commit: `feat(battle): [KO-1] tomorrow challenger selection`
 
 ---
 

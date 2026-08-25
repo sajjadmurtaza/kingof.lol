@@ -44,6 +44,7 @@ export type LiveBattleHomepage = {
   challenger: BattleProductCard;
   defenses: number;
   reignStartedAt: Date;
+  challengerWindowId: string | null;
   candidates: ChallengerCandidateCard[];
 };
 
@@ -208,6 +209,7 @@ export async function getLiveBattleHomepage(
       challenger: mapProduct(challengerRow),
       defenses,
       reignStartedAt,
+      challengerWindowId: window?.id ?? null,
       candidates,
     };
   } catch {
