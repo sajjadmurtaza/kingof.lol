@@ -55,12 +55,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
 
     for (const slug of productSlugs) {
-      // Product URLs depend on DB; omit xhtml alternates (same as prior behaviour).
       entries.push({
         url: `${SITE_URL}/${locale}/product/${slug}`,
         lastModified: now,
         changeFrequency: "daily",
         priority: 0.7,
+        alternates: { languages: languageAlternates(`/product/${slug}`) },
       });
     }
   }

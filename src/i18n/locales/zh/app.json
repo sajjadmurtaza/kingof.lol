@@ -155,8 +155,8 @@
     "emptyCategoryCta": "来做第一个 →"
   },
   "meta": {
-    "homeTitle": "KINGOF — One Crown. One Fight. Every Day.",
-    "homeDesc": "Vote free in today's Crown Battle. No bidding. No pay-to-win. The Crown can never be bought.",
+    "homeTitle": "KINGOF — 一顶王冠。一场对决。每天一次。",
+    "homeDesc": "今日王冠战免费投票。无竞价。无氪金取胜。王冠永远无法用钱买到。",
     "categoryTitle": "KINGOF {category} — 顶级产品",
     "categoryDesc": "查看按出价排名的顶级{category}产品。挑战王者。",
     "discoverTitle": "发现产品 — KINGOF",
@@ -182,9 +182,9 @@
     "productDesc": "{name} 在 KINGOF 的 {category} 分类中排名第 {rank}。",
     "manageTitle": "管理你的产品 — KINGOF",
     "manageDesc": "在 KINGOF 上更新你的产品信息并提高出价。",
-    "websiteDesc": "One crown. One fight. Every day. Free community votes decide who deserves the Crown — never pay-to-win.",
-    "rootTitle": "KINGOF — One Crown. One Fight. Every Day.",
-    "rootDesc": "Vote free in today's Crown Battle. No bidding. No pay-to-win. The Crown can never be bought.",
+    "websiteDesc": "一顶王冠。一场对决。每天一次。社区免费投票决定谁配得上王冠——绝不氪金取胜。",
+    "rootTitle": "KINGOF — 一顶王冠。一场对决。每天一次。",
+    "rootDesc": "今日王冠战免费投票。无竞价。无氪金取胜。王冠永远无法用钱买到。",
     "productsTitle": "所有产品 — KINGOF",
     "productsDesc": "浏览 KINGOF 上的所有产品，按最高出价排序。滚动加载更多。",
     "newProductsTitle": "最新上架 — KINGOF",

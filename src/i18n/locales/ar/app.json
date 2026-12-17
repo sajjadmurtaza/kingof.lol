@@ -155,8 +155,8 @@
     "emptyCategoryCta": "كن الأول →"
   },
   "meta": {
-    "homeTitle": "KINGOF — One Crown. One Fight. Every Day.",
-    "homeDesc": "Vote free in today's Crown Battle. No bidding. No pay-to-win. The Crown can never be bought.",
+    "homeTitle": "KINGOF — تاج واحد. معركة واحدة. كل يوم.",
+    "homeDesc": "صوّت مجانًا في معركة التاج اليوم. بلا مزايدات. بلا دفع للفوز. التاج لا يُشترى أبدًا.",
     "categoryTitle": "KINGOF {category} — أفضل المنتجات",
     "categoryDesc": "شاهد أفضل منتجات {category}.",
     "discoverTitle": "اكتشف المنتجات — KINGOF",
@@ -182,9 +182,9 @@
     "productDesc": "{name} في المركز #{rank} ضمن {category} على KINGOF.",
     "manageTitle": "إدارة منتجك — KINGOF",
     "manageDesc": "حدّث قائمتك وارفع مزايدتك على KINGOF.",
-    "websiteDesc": "One crown. One fight. Every day. Free community votes decide who deserves the Crown — never pay-to-win.",
-    "rootTitle": "KINGOF — One Crown. One Fight. Every Day.",
-    "rootDesc": "Vote free in today's Crown Battle. No bidding. No pay-to-win. The Crown can never be bought.",
+    "websiteDesc": "تاج واحد. معركة واحدة. كل يوم. تصويت مجاني من المجتمع يقرر من يستحق التاج — بلا دفع للفوز.",
+    "rootTitle": "KINGOF — تاج واحد. معركة واحدة. كل يوم.",
+    "rootDesc": "صوّت مجانًا في معركة التاج اليوم. بلا مزايدات. بلا دفع للفوز. التاج لا يُشترى أبدًا.",
     "productsTitle": "جميع المنتجات — KINGOF",
     "productsDesc": "استعرض كل منتج على KINGOF، مرتبة حسب أعلى مزايدة. مرر للأسفل لتحميل المزيد.",
     "newProductsTitle": "أحدث الإضافات — KINGOF",

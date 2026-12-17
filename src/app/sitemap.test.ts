@@ -53,6 +53,7 @@ describe("sitemap (Crown routes)", () => {
     expect(languages?.zh).toBeUndefined();
 
     const product = entries.find((e) => e.url.includes("/en/product/cursor"));
-    expect(product?.alternates?.languages).toBeUndefined();
+    expect(product?.alternates?.languages?.["zh-Hans"]).toMatch(/\/zh\/product\/cursor$/);
+    expect(product?.alternates?.languages?.["x-default"]).toMatch(/\/en\/product\/cursor$/);
   });
 });

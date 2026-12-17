@@ -1,10 +1,36 @@
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "fs";
+import { join } from "path";
+import { SUPPORTED_LOCALES } from "@/i18n/config";
 import {
   buildPageMetadata,
   websiteJsonLd,
   organizationJsonLd,
   breadcrumbJsonLd,
 } from "./seo-metadata";
+
+describe("locale home meta parity", () => {
+  it("keeps non-English home/root meta native (not EN stubs)", () => {
+    const en = JSON.parse(readFileSync(join(process.cwd(), "src/i18n/locales/en/app.json"), "utf8"))
+      .meta as Record<string, string>;
+    for (const locale of SUPPORTED_LOCALES) {
+      if (locale === "en") continue;
+      const meta = JSON.parse(
+        readFileSync(join(process.cwd(), `src/i18n/locales/${locale}/app.json`), "utf8"),
+      ).meta as Record<string, string>;
+      for (const key of [
+        "homeTitle",
+        "homeDesc",
+        "rootTitle",
+        "rootDesc",
+        "websiteDesc",
+      ] as const) {
+        expect(meta[key], `${locale}.${key}`).toBeTruthy();
+        expect(meta[key], `${locale}.${key} still English`).not.toBe(en[key]);
+      }
+    }
+  });
+});
 
 describe("buildPageMetadata", () => {
   it("creates metadata with correct title and description", () => {

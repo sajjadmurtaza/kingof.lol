@@ -155,8 +155,8 @@
     "emptyCategoryCta": "첫 번째가 되기 →"
   },
   "meta": {
-    "homeTitle": "KINGOF — One Crown. One Fight. Every Day.",
-    "homeDesc": "Vote free in today's Crown Battle. No bidding. No pay-to-win. The Crown can never be bought.",
+    "homeTitle": "KINGOF — 하나의 왕관. 하나의 대결. 매일.",
+    "homeDesc": "오늘의 크라운 배틀에 무료로 투표하세요. 입찰 없음. 페이를 윈 없음. 왕관은 절대 살 수 없습니다.",
     "categoryTitle": "KINGOF {category} — 톱 제품",
     "categoryDesc": "{category} 톱 제품 보기.",
     "discoverTitle": "디스커버 — KINGOF",
@@ -182,9 +182,9 @@
     "productDesc": "{name}은(는) KINGOF {category}에서 #{rank}위입니다.",
     "manageTitle": "제품 관리 — KINGOF",
     "manageDesc": "KINGOF에서 리스팅을 업데이트하고 입찰가를 올리세요.",
-    "websiteDesc": "One crown. One fight. Every day. Free community votes decide who deserves the Crown — never pay-to-win.",
-    "rootTitle": "KINGOF — One Crown. One Fight. Every Day.",
-    "rootDesc": "Vote free in today's Crown Battle. No bidding. No pay-to-win. The Crown can never be bought.",
+    "websiteDesc": "하나의 왕관. 하나의 대결. 매일. 커뮤니티의 무료 투표가 왕관에 걸맞은 이를 결정합니다 — 절대 페이를 윈이 아닙니다.",
+    "rootTitle": "KINGOF — 하나의 왕관. 하나의 대결. 매일.",
+    "rootDesc": "오늘의 크라운 배틀에 무료로 투표하세요. 입찰 없음. 페이를 윈 없음. 왕관은 절대 살 수 없습니다.",
     "productsTitle": "전체 제품 — KINGOF",
     "productsDesc": "KINGOF의 모든 제품을 입찰가가 높은 순으로 확인하세요. 스크롤하면 더 불러옵니다.",
     "newProductsTitle": "신규 등록 — KINGOF",
