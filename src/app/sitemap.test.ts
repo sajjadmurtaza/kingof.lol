@@ -39,4 +39,20 @@ describe("sitemap (Crown routes)", () => {
     expect(urls.some((u) => /\/en\/ai$/.test(u))).toBe(false);
     expect(urls.some((u) => u.includes("/en/product/draft"))).toBe(false);
   });
+
+  it("adds xhtml language alternates on static pages (zh-Hans key, /zh URL)", async () => {
+    const { default: sitemap } = await import("@/app/sitemap");
+    const entries = await sitemap();
+    const home = entries.find((e) => e.url.endsWith("/en"));
+    const languages = home?.alternates?.languages;
+
+    expect(languages).toBeDefined();
+    expect(languages?.["x-default"]).toMatch(/\/en$/);
+    expect(languages?.en).toMatch(/\/en$/);
+    expect(languages?.["zh-Hans"]).toMatch(/\/zh$/);
+    expect(languages?.zh).toBeUndefined();
+
+    const product = entries.find((e) => e.url.includes("/en/product/cursor"));
+    expect(product?.alternates?.languages).toBeUndefined();
+  });
 });

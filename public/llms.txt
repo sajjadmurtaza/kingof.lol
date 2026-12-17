@@ -1,0 +1,20 @@
+# KINGOF
+
+> Crown Battle — one Kingdom, one daily fight. Free community votes decide the King. The Crown can never be bought.
+
+Production: https://kingof.lol — locale-prefixed crawlable HTML.
+
+## Languages (10)
+
+en, zh, es, ar, hi, fr, de, ja, ko, pt — URLs: `/{locale}` and category/product paths under each locale.
+
+## Primary URLs
+
+- https://kingof.lol/en
+- https://kingof.lol/en/discover
+- https://kingof.lol/en/hall-of-kings
+- https://kingof.lol/en/how-it-works
+- https://kingof.lol/sitemap.xml
+- https://kingof.lol/robots.txt
+
+`/manage` and `/api` are not for indexing.
