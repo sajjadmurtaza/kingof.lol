@@ -1,0 +1,4 @@
+# KINGOF
+Site: kingof.lol product battles
+Languages: see llms.txt / sitemap locales
+Note: Independent consumer product.

@@ -264,3 +264,14 @@ describe("security — no sensitive data leaks", () => {
     expect(robots.follow).toBe(false);
   });
 });
+
+describe("AEO discovery", () => {
+  it("advertises llms.txt via Link headers", async () => {
+    const { readFileSync, existsSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    const vercel = readFileSync(join(process.cwd(), "vercel.json"), "utf8");
+    expect(vercel).toMatch(/llms\.txt/);
+    expect(vercel).toMatch(/describedby/);
+    expect(existsSync(join(process.cwd(), "public/humans.txt"))).toBe(true);
+  });
+});
